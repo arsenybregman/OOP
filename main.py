@@ -1,6 +1,4 @@
-import class_User, class_Tag, class_Task, class_Tag_Task
-
+from pdf_data import extract_tasks
 
 if "__main__" == __name__:
-    new_class = class_Task.Task(1)
-    print(new_class)
+    extract_tasks.main_extr()
