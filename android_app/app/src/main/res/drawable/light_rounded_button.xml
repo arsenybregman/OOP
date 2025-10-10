@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Скругление углов -->
+    <corners android:radius="33dp" />
+
+    <!-- Цвет фона -->
+    <solid android:color="@color/light_blue" />
+
+    <!-- Обводка (опционально) -->
+    <stroke
+        android:width="1dp"
+        android:color="#3700B3" />
+
+</shape>

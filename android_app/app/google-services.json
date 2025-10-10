@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "447014993649",
+    "project_id": "egeapp-c87f9",
+    "storage_bucket": "egeapp-c87f9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:447014993649:android:0e7d65efee06d022a4f350",
+        "android_client_info": {
+          "package_name": "com.example.egeapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCSZwNJyciKha89glJQ7FX9qVgfSA8UQBc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

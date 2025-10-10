@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Egeapp</string>
+    <string name="title_activity_entrance">Entrance</string>
+    <string name="title_activity_main">MainActivity</string>
+    <string name="password_error_same">Passwords must be the same</string>
+    <string name="password">Пароль</string>
+    <string name="mail">Почта</string>
+    <string name="confirm_password">Подтвердите пароль</string>
+    <string name="signed">Зарегистрироваться</string>
+    <string name="already_have_an_account_login">Уже существует аккаунт</string>
+    <string name="back">Назад</string>
+</resources>
