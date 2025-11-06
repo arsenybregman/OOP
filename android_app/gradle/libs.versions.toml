@@ -1,6 +1,9 @@
 [versions]
 agp = "8.13.0"
 appcompat = "1.7.1"
+awsAndroidSdkS3 = "2.81.1"
+awsAndroidSdkS3Version = "2.72.0"
+awsS3 = "1.0.0"
 firebaseBom = "34.4.0"
 kotlin = "2.0.21"
 coreKtx = "1.10.1"
@@ -17,11 +20,16 @@ googleGmsGoogleServices = "4.4.3"
 firebaseAuth = "24.0.1"
 firebaseCommonKtx = "22.0.1"
 firebaseAuthVersion = "24.0.1"
+roomRuntime = "2.8.2"
+databindingAdapters = "8.13.0"
+s3 = "1.5.59"
+s3Version = "0.21.0"
 
 [libraries]
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
-firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
+androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "roomRuntime" }
+androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "roomRuntime" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
@@ -38,9 +46,9 @@ androidx-compose-material3 = { group = "androidx.compose.material3", name = "mat
 glide = { group = "com.github.bumptech.glide", name = "glide", version.ref = "glide" }
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
-firebase-auth-ktx = { group = "com.google.firebase", name = "firebase-auth-ktx", version.ref = "firebaseAuth" }
-firebase-common-ktx = { group = "com.google.firebase", name = "firebase-common-ktx", version.ref = "firebaseCommonKtx" }
 firebase-auth = { group = "com.google.firebase", name = "firebase-auth", version.ref = "firebaseAuthVersion" }
+androidx-databinding-adapters = { group = "androidx.databinding", name = "databinding-adapters", version.ref = "databindingAdapters" }
+s3 = { module = "aws.sdk.kotlin:s3", version.ref = "s3" }
 
 
 [plugins]

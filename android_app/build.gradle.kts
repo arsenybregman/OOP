@@ -4,5 +4,6 @@ plugins {
     alias(libs.plugins.kotlin.android) apply false
     alias(libs.plugins.kotlin.compose) apply false
     id("com.chaquo.python") version "16.1.0" apply false
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
     alias(libs.plugins.google.gms.google.services) apply false
 }

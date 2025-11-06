@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import android.widget.Toast
 import com.example.egeapp.R
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseUser
 
 class LogIn : ComponentActivity() {
 
@@ -17,8 +18,6 @@ class LogIn : ComponentActivity() {
     lateinit var input_mail: EditText
     private lateinit var input_password: EditText
     lateinit var login_button: Button
-
-    // Creating firebaseAuth object
     lateinit var auth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -53,6 +52,8 @@ class LogIn : ComponentActivity() {
         auth.signInWithEmailAndPassword(email, pass).addOnCompleteListener(this) {
             if (it.isSuccessful) {
                 Toast.makeText(this, "Successfully LoggedIn", Toast.LENGTH_SHORT).show()
+                val intent = Intent(this, MainPageActivity::class.java)
+                startActivity(intent)
             } else
                 Toast.makeText(this, "Log In failed ", Toast.LENGTH_SHORT).show()
         }

@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     id("com.chaquo.python")
+    id("kotlin-kapt") // Add this line
     alias(libs.plugins.google.gms.google.services)
 }
 
@@ -54,10 +55,7 @@ android {
 chaquopy {
     defaultConfig {
         pip {
-            // Здесь подключаем библиотеки, например yt-dlp
-            //install("boto3")
-            //install("botocore")
-            //install("google-cloud-firestore")
+            install("pandas")
         }
     }
 }
@@ -77,6 +75,10 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.material)
     implementation(libs.firebase.auth)
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    implementation(libs.androidx.databinding.adapters)
+    kapt(libs.androidx.room.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

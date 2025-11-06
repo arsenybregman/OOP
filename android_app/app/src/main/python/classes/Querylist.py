@@ -13,7 +13,7 @@ class Query:
         return -1
 
     def process(self):
-        conn = sqlite3.connect('../../../../../../database/math_tasks.db')
+        conn = sqlite3.connect('../../res/databse/math_tasks.db')
         cursor = conn.cursor()
         cursor.execute(self.text + ';').fetchall()
         conn.close()
@@ -25,7 +25,7 @@ class Select(Query):
         self.text = f'''SELECT * FROM {table}'''
 
     def process(self)->list:
-        conn = sqlite3.connect('../../../../../../database/math_tasks.db')
+        conn = sqlite3.connect('../../res/databse/math_tasks.db')
         cursor = conn.cursor()
 
         res = cursor.execute(self.text + ';').fetchall()
@@ -69,7 +69,7 @@ class Insert(Query):
         self.text += line
 
     def process(self)->int:
-        conn = sqlite3.connect('../../../../../../database/math_tasks.db')
+        conn = sqlite3.connect('../../res/databse/math_tasks.db')
         cursor = conn.cursor()
         cursor.execute(self.text + ';').fetchall()
         conn.close()

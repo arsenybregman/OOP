@@ -18,6 +18,12 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
     }
+
+    versionCatalogs {
+        create("awssdk") {
+            from("aws.sdk.kotlin:version-catalog:1.5.59")
+        }
+    }
 }
 
 rootProject.name = "Egeapp"

@@ -4,11 +4,11 @@ import os
 
 def create_database():
     # Удаляем существующий файл БД (если нужно начать заново)
-    if os.path.exists('math_tasks.db'):
-        os.remove('math_tasks.db')
+    if os.path.exists('../android_app/app/src/main/res/databse/math_tasks.db'):
+        os.remove('../android_app/app/src/main/res/databse/math_tasks.db')
 
     # Подключаемся к базе данных
-    conn = sqlite3.connect('math_tasks.db')
+    conn = sqlite3.connect('../android_app/app/src/main/res/databse/math_tasks.db')
     cursor = conn.cursor()
 
     # Создаем таблицы
