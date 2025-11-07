@@ -5,14 +5,16 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 
+// В Creation.kt
 @Database(
     entities = [Task::class, Tag::class, TagTaskRelation::class],
     version = 1,
     exportSchema = false
 )
-@TypeConverters(Converters::class)
 abstract class TaskDatabase : RoomDatabase() {
     abstract fun taskDao(): TaskDao
+    abstract fun tagDao(): TagDao
+    abstract fun tagTaskDao(): TagTaskDao
 
     companion object {
         @Volatile
@@ -23,7 +25,7 @@ abstract class TaskDatabase : RoomDatabase() {
                 val instance = Room.databaseBuilder(
                     context.applicationContext,
                     TaskDatabase::class.java,
-                    "math_task"
+                    "math_task.db"  // Добавили расширение .db
                 ).build()
                 INSTANCE = instance
                 instance

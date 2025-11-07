@@ -49,24 +49,46 @@ data class TagTaskRelation(
 )
 
 
+// Добавим в TaskDao.kt
 @Dao
 interface TaskDao {
     @Query("SELECT * FROM tasks WHERE number = :taskNumber")
     fun getTasksByNumber(taskNumber: Int): Flow<List<Task>>
 
     @Query("SELECT * FROM tasks WHERE id = :taskId")
-    suspend fun getTaskById(taskId: String): Task?
+    suspend fun getTaskById(taskId: Int): Task?  // Изменили String на Int
+
+    @Query("SELECT * FROM tasks")
+    fun getAllTasks(): Flow<List<Task>>
+
+    @Query("SELECT DISTINCT number FROM tasks ORDER BY number")
+    fun getAvailableTaskNumbers(): Flow<List<Int>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(tasks: List<Task>)
 
-
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(task: Task)
 }
 
+// Добавим в TagDao.kt
+@Dao
+interface TagDao {
+    @Query("SELECT * FROM tags")
+    fun getAllTags(): Flow<List<Tag>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(tags: List<Tag>)
+}
+
+// Добавим в TagTaskDao.kt
 @Dao
 interface TagTaskDao {
     @Query("SELECT t.* FROM tags t INNER JOIN tag_task tt ON t.id = tt.tag_id WHERE tt.task_id = :taskId")
-    suspend fun getTagsForTask(taskId: String): List<Tag>
+    suspend fun getTagsForTask(taskId: Int): List<Tag>  // Изменили String на Int
+
+    @Query("SELECT task.* FROM tasks task INNER JOIN tag_task tt ON task.id = tt.task_id WHERE tt.tag_id = :tagId")
+    fun getTasksByTag(tagId: Int): Flow<List<Task>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(relations: List<TagTaskRelation>)
